@@ -1,0 +1,757 @@
+// ============================================
+// TAILWIND CONFIG - tailwind.config.js
+// ============================================
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          200: '#bae6fd',
+          300: '#7dd3fc',
+          400: '#38bdf8',
+          500: '#0ea5e9',
+          600: '#0284c7',
+          700: '#0369a1',
+          800: '#075985',
+          900: '#0c4a6e',
+        },
+        accent: {
+          50: '#fdf4ff',
+          100: '#fae8ff',
+          200: '#f5d0fe',
+          300: '#f0abfc',
+          400: '#e879f9',
+          500: '#d946ef',
+          600: '#c026d3',
+          700: '#a21caf',
+          800: '#86198f',
+          900: '#701a75',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      boxShadow: {
+        'glow': '0 0 20px rgba(59, 130, 246, 0.5)',
+        'glow-lg': '0 0 40px rgba(59, 130, 246, 0.6)',
+        'glow-purple': '0 0 20px rgba(168, 85, 247, 0.5)',
+      },
+      animation: {
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'bounce-slow': 'bounce 3s infinite',
+        'spin-slow': 'spin 3s linear infinite',
+      },
+      backdropBlur: {
+        xs: '2px',
+      },
+    },
+  },
+  plugins: [],
+}
+
+
+// ============================================
+// GLOBAL CSS - globals.css
+// ============================================
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000000;
+  color: #ffffff;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Canvas Styles */
+canvas {
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #ffffff;
+}
+
+/* Focus Styles */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline-offset: 2px;
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .glass {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .glass-white {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .gradient-text {
+    background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* HUD Styles */
+.hud-element {
+  pointer-events: auto;
+  transition: all 0.3s ease;
+}
+
+.hud-element:hover {
+  transform: translateY(-2px);
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-white/10 backdrop-blur-xl text-white font-semibold rounded-xl border border-white/20 hover:bg-white/20 hover:border-white/30 transition-all duration-300;
+}
+
+.btn-danger {
+  @apply px-6 py-3 bg-gradient-to-r from-red-500 to-pink-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95;
+}
+
+/* Card Styles */
+.card {
+  @apply bg-black/50 backdrop-blur-xl rounded-2xl p-6 border border-white/10 shadow-2xl;
+}
+
+.card-hover {
+  @apply card hover:border-white/30 hover:shadow-3xl transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1;
+}
+
+/* Progress Bar */
+.progress-bar {
+  @apply h-2 bg-gray-800 rounded-full overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 transition-all duration-300;
+}
+
+/* Gauge Styles */
+.gauge-container {
+  @apply relative w-full h-full;
+}
+
+.gauge-bg {
+  @apply absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800 rounded-full;
+}
+
+.gauge-fill {
+  @apply absolute inset-0 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full transition-all duration-300;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-3 py-2 text-sm bg-black/90 backdrop-blur-xl text-white rounded-lg border border-white/10 shadow-xl pointer-events-none;
+}
+
+/* Menu Animations */
+.menu-enter {
+  animation: menuEnter 0.3s ease-out;
+}
+
+@keyframes menuEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.menu-exit {
+  animation: menuExit 0.2s ease-in;
+}
+
+@keyframes menuExit {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hud-element {
+    transform: scale(0.9);
+  }
+
+  .card {
+    @apply p-4;
+  }
+}
+
+/* Dark Mode Enhancements */
+@media (prefers-color-scheme: dark) {
+  body {
+    color-scheme: dark;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .card {
+    border-width: 2px;
+  }
+
+  button {
+    border: 2px solid currentColor;
+  }
+}
+
+
+// ============================================
+// VITE CONFIG - vite.config.js
+// ============================================
+
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 3000,
+    open: true
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true
+      }
+    },
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'three': ['three'],
+          'react-three': ['@react-three/fiber', '@react-three/drei'],
+          'physics': ['cannon-es', '@react-three/cannon'],
+          'ui': ['framer-motion', 'lucide-react']
+        }
+      }
+    }
+  },
+  optimizeDeps: {
+    include: ['three', '@react-three/fiber', '@react-three/drei']
+  }
+});
+
+
+// ============================================
+// PACKAGE.JSON
+// ============================================
+
+{
+  "name": "3d-car-simulator",
+  "version": "1.0.0",
+  "description": "Professional 3D Car Driving Simulator",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@react-three/fiber": "^8.15.0",
+    "@react-three/drei": "^9.88.0",
+    "@react-three/postprocessing": "^2.15.0",
+    "@react-three/cannon": "^6.6.0",
+    "three": "^0.160.0",
+    "cannon-es": "^0.20.0",
+    "zustand": "^4.4.0",
+    "framer-motion": "^10.16.0",
+    "lucide-react": "^0.263.1",
+    "postprocessing": "^6.34.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "vite": "^5.0.0",
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+
+
+// ============================================
+// POSTCSS CONFIG - postcss.config.js
+// ============================================
+
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+
+
+// ============================================
+// ESLINT CONFIG - .eslintrc.cjs
+// ============================================
+
+module.exports = {
+  root: true,
+  env: { browser: true, es2020: true },
+  extends: [
+    'eslint:recommended',
+    'plugin:react/recommended',
+    'plugin:react/jsx-runtime',
+    'plugin:react-hooks/recommended',
+  ],
+  ignorePatterns: ['dist', '.eslintrc.cjs'],
+  parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+  settings: { react: { version: '18.2' } },
+  plugins: ['react-refresh'],
+  rules: {
+    'react-refresh/only-export-components': [
+      'warn',
+      { allowConstantExport: true },
+    ],
+    'react/prop-types': 'off',
+    'no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+  },
+}
+
+
+// ============================================
+// GITIGNORE - .gitignore
+// ============================================
+
+# Dependencies
+node_modules
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Production
+/dist
+/build
+
+# Misc
+.DS_Store
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+
+# Build
+*.local
+
+
+// ============================================
+// INDEX.HTML
+// ============================================
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Professional 3D Car Driving Simulator - Experience realistic driving physics and stunning graphics in your browser" />
+    <meta name="theme-color" content="#000000" />
+    
+    <!-- Preconnect to fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <title>Velocity - 3D Car Driving Simulator</title>
+    
+    <style>
+      /* Prevent FOUC (Flash of Unstyled Content) */
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #000;
+      }
+      
+      /* Loading Screen */
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(to bottom right, #1a1a1a, #000, #1a1a1a);
+        z-index: 9999;
+      }
+      
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(59, 130, 246, 0.2);
+        border-top-color: #3b82f6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      /* Hide loading screen when React is ready */
+      .loaded #loading-screen {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Initial Loading Screen -->
+    <div id="loading-screen">
+      <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- React Root -->
+    <div id="root"></div>
+    
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+// ============================================
+// MAIN.JSX - Entry Point
+// ============================================
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './styles/globals.css';
+
+// Remove loading screen when React is ready
+document.body.classList.add('loaded');
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+
+// ============================================
+// README.md
+// ============================================
+
+# 🏎️ VELOCITY - 3D Car Driving Simulator
+
+Professional-grade WebGL-based driving simulator with realistic physics, stunning graphics, and immersive gameplay.
+
+## ✨ Features
+
+- 🎮 **Realistic Physics** - Advanced vehicle dynamics with Cannon-es
+- 🎨 **Stunning Graphics** - PBR materials, HDRI lighting, post-processing
+- 🕹️ **Multiple Game Modes** - Free Drive, Time Trial, Training
+- 📱 **Responsive UI** - Modern, minimalist interface
+- ⚡ **Performance Optimized** - 60 FPS on modern hardware
+- 🎯 **Professional Quality** - Portfolio-ready codebase
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+```bash
+# Clone repository
+git clone https://github.com/yourusername/velocity-simulator.git
+cd velocity-simulator
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+Visit `http://localhost:3000`
+
+### Build for Production
+
+```bash
+npm run build
+npm run preview
+```
+
+## 🎮 Controls
+
+- **W / ↑** - Accelerate
+- **S / ↓** - Brake / Reverse
+- **A / ← / D / →** - Steer
+- **Space** - Handbrake
+- **C** - Change Camera
+- **Esc** - Pause Menu
+
+## 📁 Project Structure
+
+```
+velocity-simulator/
+├── src/
+│   ├── components/
+│   │   ├── 3d/          # Three.js components
+│   │   └── ui/          # React UI components
+│   ├── hooks/           # Custom React hooks
+│   ├── stores/          # State management
+│   ├── config/          # Configuration files
+│   └── styles/          # CSS & Tailwind
+├── public/
+│   ├── models/          # 3D models (.glb)
+│   ├── textures/        # Texture maps
+│   └── hdri/           # HDRI environment maps
+└── package.json
+```
+
+## 🛠️ Tech Stack
+
+- **React 18** - UI framework
+- **Three.js** - 3D rendering
+- **React Three Fiber** - React renderer for Three.js
+- **Cannon-es** - Physics engine
+- **Tailwind CSS** - Styling
+- **Framer Motion** - Animations
+- **Zustand** - State management
+- **Vite** - Build tool
+
+## 🎨 Graphics Features
+
+- PBR (Physically Based Rendering) materials
+- HDRI environment lighting
+- Real-time shadows with PCF soft shadows
+- Post-processing effects (Bloom, Tone Mapping, Vignette)
+- Dynamic LOD (Level of Detail)
+- Instanced rendering for optimization
+
+## 🔧 Configuration
+
+Edit `src/config/vehicle.js` to customize vehicle physics:
+
+```javascript
+export const vehicleConfig = {
+  mass: 1200,
+  maxForce: 1500,
+  maxSteerAngle: 0.5,
+  // ... more settings
+};
+```
+
+## 📊 Performance Tips
+
+- **Low FPS?** Lower graphics quality in settings
+- **Laggy controls?** Disable post-processing
+- **Choppy physics?** Reduce shadow map size
+
+## 🤝 Contributing
+
+Contributions welcome! Please read CONTRIBUTING.md first.
+
+## 📄 License
+
+MIT License - see LICENSE file for details
+
+## 🙏 Acknowledgments
+
+- Three.js team for the amazing 3D library
+- Cannon-es for physics simulation
+- React Three Fiber community
+
+## 📧 Contact
+
+- Portfolio: [your-portfolio.com](https://your-portfolio.com)
+- Email: your.email@example.com
+- GitHub: [@yourusername](https://github.com/yourusername)
+
+---
+
+**Built with ❤️ by [Your Name]**
+
+*Made in 2024 | Version 1.0.0*

@@ -1,0 +1,35 @@
+{
+  "name": "3d-car-simulator",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Professional WebGL-Based 3D Car Driving Simulator",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .js,.jsx",
+    "type-check": "tsc --noEmit",
+    "analyze": "vite build --analyze"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.80.0",
+    "@react-three/fiber": "^8.13.0",
+    "@react-three/postprocessing": "^3.0.4",
+    "framer-motion": "^10.16.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^3.3.0",
+    "three": "r128",
+    "zustand": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@vitejs/plugin-react": "^4.1.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.50.0",
+    "postcss": "^8.4.0",
+    "typescript": "^5.2.0",
+    "vite": "^5.0.0"
+  }
+}
